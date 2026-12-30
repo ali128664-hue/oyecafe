@@ -12,7 +12,8 @@ export default defineConfig(({ isSsrBuild }) => ({
       process.env.PWA !== 'off' &&
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png'],
+        includeAssets: [],
+        includeManifestIcons: false,
         manifest: {
           id: './',
           name: 'Oye! Cafe',
@@ -41,7 +42,26 @@ export default defineConfig(({ isSsrBuild }) => ({
             { name: 'Hisaab', url: './#hisaab' },
           ],
         },
-        workbox: { globPatterns: ['**/*.{js,css,html,webp,png,svg,woff2}'] },
+        workbox: {
+          // Pehli visit halki rahe: sirf page, code aur zaroori fonts. Photos dekhne par save hoti hain.
+          globPatterns: [
+            '**/*.{js,css,html}',
+            '**/anek-latin-latin-standard*.woff2',
+            '**/*nastaliq*.woff2',
+            'images/logo.webp',
+          ],
+          runtimeCaching: [
+            {
+              urlPattern: ({ request, sameOrigin }) =>
+                sameOrigin && request.destination === 'image',
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'photos',
+                expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+              },
+            },
+          ],
+        },
       }),
   ],
 }));

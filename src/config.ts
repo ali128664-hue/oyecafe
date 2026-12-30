@@ -17,7 +17,7 @@ export const CAFE: Cafe = {
   deliveryFee: 100,
   minDelivery: 300,
   instagram: '', // misaal: 'oyecafe.lhr'
-  siteUrl: '', // domain lene ke baad: 'https://oyecafe.pk'
+  siteUrl: 'https://oyecafe.hussainxsolution.com', // apna domain lagne par yahan badlein
 };
 
 /** Popup mein chunne wali baatein. Aik bracket mein se aik hi chun sakte hain. */

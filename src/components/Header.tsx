@@ -1,0 +1,42 @@
+import { useOrder } from '../hooks/useOrder';
+import { countOf } from '../lib/order';
+import { Photo } from './Photo';
+
+export function Header() {
+  const { basket, table } = useOrder();
+  const count = countOf(basket);
+  return (
+    <nav className="nav" aria-label="Main">
+      <div>
+        <a className="logo" href="#top">
+          <Photo name="logo" alt="Oye! Cafe" width={652} height={269} eager />
+          <span className="ur" lang="ur" dir="rtl">
+            اوئے کیفے
+          </span>
+        </a>
+        <a className="l" href="#deals">
+          Deals
+        </a>
+        <a className="l" href="#menu">
+          Menu
+        </a>
+        <a className="l" href="#hisaab">
+          Hisaab
+        </a>
+        {!table && (
+          <a className="l" href="#sawal">
+            Sawal
+          </a>
+        )}
+        {!table && (
+          <a className="l" href="#pata">
+            Location
+          </a>
+        )}
+        <a className="btn" href="#order">
+          Order{count > 0 && ` (${count})`}
+        </a>
+      </div>
+    </nav>
+  );
+}

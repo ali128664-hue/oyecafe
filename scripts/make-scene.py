@@ -37,7 +37,6 @@ grip = shape([(735, 838), (763, 833), (780, 827), (800, 819), (822, 816.5), (845
 hole = shape([(823, 858), (800, 863), (782, 874), (768, 891), (759, 908), (751, 913), (743, 917), (735, 950), (727, 990), (718.5, 1026), (740, 1022), (775, 1010), (805, 996), (829, 974), (849, 949), (864, 919), (868, 899), (862, 880), (847, 865)])
 cup = np.maximum(body, grip * (1 - hole * (1 - body)))
 saucer = shape([(92, 1094), (96, 1070), (108, 1044), (130, 1018), (160, 995), (195, 975), (230, 959.5), (270, 945), (330, 928), (410, 916.5), (500, 913), (590, 916.5), (670, 928), (737, 946), (770, 957), (800, 970), (830, 987), (860, 1009), (886, 1035), (903, 1065), (909, 1095), (905, 1120), (893, 1145), (870, 1172), (835, 1199), (795, 1223), (760, 1242), (724, 1260), (700, 1279), (660, 1296), (600, 1310), (550, 1317), (500, 1319), (440, 1316), (390, 1308), (340, 1295), (300, 1279), (272, 1264), (240, 1250), (200, 1229), (160, 1202), (125, 1170), (103, 1135)])
-tea = shape([(259, 813), (268, 792), (298, 769), (345, 750), (400, 738), (460, 732), (510, 730.5), (570, 733), (630, 741), (680, 757), (715, 777), (732, 798), (734, 815), (722, 835), (695, 852), (650, 869), (590, 881), (500, 886), (420, 882), (350, 868), (300, 849), (270, 831)])
 
 def clean(col, a, grow=2):
     """Kinare ke pixel ka rang andar se, taake deewar ka kaala halo na aaye."""
@@ -61,33 +60,7 @@ def part(name, col, a): save(name, lift(clean(col, a))[Y0:Y1], a[Y0:Y1], 92)
 # ---------- product, jaisa photo mein ----------
 whole = np.maximum(cup, saucer)
 part('cup-whole', img, whole)
-# chai
-part('part-chai', img, tea)
-# khali cup: andar ki deewar kinare ke rang se, neeche gehri
-rim = (body > 0.99) & (tea < 0.01) & (np.arange(H)[:, None] < 830)
-inner = spread(img, rim, 60)
 gx, gy = np.meshgrid(np.arange(W), np.arange(H))
-deep = np.exp(-(((gx - 470) / 190) ** 2) - ((gy - 862) / 52) ** 2)
-floor_ = np.exp(-((((gx - 505) / 120) ** 2 + ((gy - 868) / 17) ** 2) ** 3))
-tone = np.clip(0.93 - 0.42 * deep + 0.07 * floor_, 0, 1)
-inner = inner * np.stack([tone, tone**1.45 * 0.93, tone**2.1 * 0.84], -1)  # saya bhi garam rang ka
-t2 = np.clip(gaussian_filter(np.maximum(tea, 0), 1.6) * 1.15, 0, 1)[..., None]
-part('part-cup', img * (1 - t2) + inner * t2, cup)
-# khali saucer: chhupa hua hissa parts.png ki saucer se, roshni is photo ki
-ps = np.asarray(Image.open('photos/parts.png').convert('RGB')).astype(float)
-px = 511 + (gx - 500) / 1.596
-py = np.where(gy < 1094, 481 - (1094 - gy) * 77 / 181, 481 + (gy - 1094) * 80 / 202)
-warp = lambda a: cv2.remap(a.astype('float32'), px.astype('float32'), py.astype('float32'), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-plain = cv2.morphologyEx(ps.astype('uint8'), cv2.MORPH_CLOSE, np.ones((25, 25), 'uint8')).astype(float)
-detail = np.clip(warp(ps) / np.maximum(blur(warp(plain), 5), 1), 0, 1.08)
-red = (img[..., 1] / np.maximum(img[..., 0], 1)) < 0.62
-shadow = (gx > 560) & (gy > 1085) & (gy < 1215) & (gx < 860)
-seen = (saucer > 0.99) & (cv2.dilate((cup > 0.01).astype('uint8'), np.ones((31, 31), 'uint8')) == 0) & ~(cv2.dilate(red.astype('uint8'), np.ones((9, 9), 'uint8')) > 0) & ~shadow & (gy < 1240)
-shade = spread(img, seen, 110)
-flat = ((gx - 500) / 325) ** 2 + ((gy - 1108) / 112) ** 2
-use = np.maximum(gaussian_filter((cv2.dilate((cup > 0.01).astype('uint8'), np.ones((25, 25), 'uint8')) > 0).astype(float), 5), ss((1.12 - flat) / 0.3))[..., None]
-part('part-saucer', img * (1 - use) + (shade * detail) * use, saucer)
-
 # ---------- deewar: roshni ka naqsha ----------
 def light(p, x, y):
     out = np.full(np.broadcast(x, y).shape, p[0] ** 2)
@@ -129,9 +102,9 @@ def table(left, right, name):
     out = out + (n2 * (1.1 + 0.028 * out[..., 0]))[..., None]
     a = ss(np.minimum(x - M, W - 1 - M - x) / 60)[..., None]; ix = np.clip(x, 0, W - 1).astype(int)
     out = out * (1 - a) + filled[cy, ix] * a
-    al = ss((y - 938) / 20) * ss((H - 1 - y) / 150) * ss(np.minimum(x - (CX - left), CX + right - 1 - x) / 160)
+    al = ss((y - 938) / 20) * ss((H - 1 - y) / 150) * ss(np.minimum(x - (CX - left), CX + right - 1 - x) / (160 if left < 1000 else 600))
     save(name, lift(out), al, 86)
-table(1700, 1700, 'scene-table-wide'); table(900, 900, 'scene-table-tall')
+table(2800, 2800, 'scene-table-wide'); table(900, 900, 'scene-table-tall')
 
 # ---------- saamne ki cheezein: sirf elaichi aur chai ki patti ----------
 near = np.asarray(Image.open('photos/near.png').convert('RGB')).astype(float)
@@ -156,3 +129,41 @@ item('near-elaichi', (640, 255, 1145, 615), 620, 11)
 item('near-pod', (755, 430, 950, 610), 460, 15, [(758, 604), (770, 560), (800, 520), (860, 465), (925, 432), (948, 440), (938, 490), (900, 545), (840, 590), (770, 606)], turn=18)
 item('near-pod2', (636, 340, 725, 520), 340, 9, [(640, 470), (645, 420), (670, 370), (705, 348), (720, 370), (718, 430), (695, 480), (672, 518), (655, 516)], turn=-24)
 item('near-patti', (50, 795, 575, 1145), 640, 9, dim=1.0, sat=0.8)
+
+# ---------- chai mein kya kya hai: ingredients.png ke tukre, usi garam roshni mein ----------
+ing = np.asarray(Image.open('photos/ingredients.png').convert('RGB')).astype(float)
+def warm(c, a, gain, gamma, sat, tint=(1.0, 0.8, 0.58)):
+    h, w = a.shape; X, Y = np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h))
+    g = c.mean(2, keepdims=True); c = 255 * ((g + (c - g) * sat).clip(0, 255) / 255) ** gamma * np.array(tint) * gain
+    return c * (1.12 - 0.5 * ss((X * 0.75 + Y * 0.45 - 0.2) / 0.9))[..., None]
+mn = ing.min(2); raw = np.clip((250 - mn) / 34, 0, 1); raw[950:] = 0
+n, lab, st, cen = cv2.connectedComponentsWithStats((mn[:950] < 238).astype('uint8'), connectivity=8)
+dark = cv2.dilate((mn < 130).astype('uint8'), np.ones((5, 5), 'uint8')) > 0
+def cut(name, y0, y1, gain=1.0, gamma=1.0, sat=0.95, solid=0, only=None):
+    """y0-y1 ke beech jin tukron ka markaz hai, wohi."""
+    ids = [i for i in range(1, n) if y0 <= cen[i][1] < y1 and st[i][4] > 14]
+    m = np.zeros(mn.shape, 'uint8'); m[:950] = np.isin(lab, ids)
+    if only is not None: m = (m > 0) & only
+    m = m.astype('uint8')
+    if solid: m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (solid, solid)))
+    cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    if solid: cv2.drawContours(m, cs, -1, 1, -1)
+    a = np.maximum(raw * cv2.dilate(m, np.ones((3, 3), 'uint8')), gaussian_filter(cv2.erode(m, np.ones((3, 3), 'uint8')).astype(float), 0.7) if solid else 0)
+    ys, xs = np.where(a > 0.05); box = (xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3)
+    q = np.s_[box[1] : box[3], box[0] : box[2]]
+    save(name, lift(warm(clean(ing[q], a[q], 1), a[q], gain, gamma, sat)), a[q], 90); print(name, [int(v) for v in box])
+top = np.arange(H)[:, None] < 226
+cut('in-patti', 0, 10**4, 1.5, 0.9, 0.8, only=top & (dark | (np.arange(H)[:, None] < 203)))
+cut('in-cheeni', 0, 10**4, 1.12, 1.25, 0.45, solid=4, only=~(top & dark) & (np.arange(H)[:, None] > 203) & (np.arange(H)[:, None] < 343))
+cut('in-adrak', 343, 466, 0.98, solid=5)
+cut('in-elaichi', 466, 566, 1.05, solid=1)
+cut('in-darcheeni', 566, 652, 1.15, solid=5)
+cut('in-laung', 652, 724, 1.35, 0.9)
+# doodh: safed par safed, is liye outline haath se
+P = [(440, 60), (460, 130), (500, 240), (545, 360), (562, 440), (553, 560), (547, 700), (553, 830), (572, 930), (585, 1010), (595, 1075), (640, 1096), (690, 1092), (720, 1070), (722, 1000), (718, 850), (722, 700), (735, 540), (755, 400), (780, 300), (840, 190), (890, 110), (908, 65), (860, 88), (780, 130), (700, 176), (640, 214), (600, 232), (560, 196), (510, 134), (470, 88)]
+m = Image.new('L', (1400, 1180)); ImageDraw.Draw(m).polygon(P, fill=255)
+a = gaussian_filter(np.asarray(m.resize((350, 295), Image.BOX)).astype(float) / 255, 0.6)
+yy = np.arange(295)[:, None]; a = a * ss((yy - 14) / 62) * (1 - 0.75 * ss((yy - 252) / 22))
+q = np.s_[8:278, 105:232]; print('in-doodh', 105 + 330, 8 + 790, 232 + 330, 278 + 790)
+c = 255 - (255 - ing[790:1085, 330:680]) * 1.7
+save('in-doodh', lift(warm(clean(c.clip(0, 255), a, 1)[q], a[q], 1.1, 1.0, 0.45)), a[q], 92)

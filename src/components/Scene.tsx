@@ -1,8 +1,9 @@
-import { useRef } from 'react';
+import { useRef, type CSSProperties } from 'react';
 import { CAFE } from '../config';
 import { useOpenNow } from '../hooks/useOpenNow';
 import { useScene } from '../hooks/useScene';
 import { hourLabel, hoursText } from '../lib/hours';
+import { INGREDIENTS, NAME_X, STACK_TOP, WINDOW } from '../lib/ingredients';
 import { TALL, WIDE } from '../lib/letters';
 import { itemOf, priceOf, rupees } from '../lib/order';
 
@@ -11,12 +12,24 @@ const Img = ({ name, className }: { name: string; className: string }) => (
   <img src={`./images/${name}.webp`} alt="" className={className} draggable={false} />
 );
 
-/** Jo hisse tasveer mein waqai hain, upar se neeche. */
-const PARTS = [
-  { id: 'chai', name: 'Doodh patti' },
-  { id: 'cup', name: 'Cup' },
-  { id: 'saucer', name: 'Saucer' },
-];
+const u = (n: number) => `calc(${n.toFixed(1)} * var(--u))`;
+/** Chai ki cheezein aur (ruki hui tasveer mein) un ke naam. */
+const Stack = () => (
+  <div
+    className="stack"
+    style={{ top: u(WINDOW.top - 690), height: u(WINDOW.height), clipPath: WINDOW.clip }}
+  >
+    {INGREDIENTS.map((p) => (
+      <img
+        key={p.id}
+        src={`./images/in-${p.id}.webp`}
+        alt=""
+        draggable={false}
+        style={{ left: u(p.x), top: u(p.y - WINDOW.top), width: u(p.w) }}
+      />
+    ))}
+  </div>
+);
 
 export function Scene() {
   const root = useRef<HTMLDivElement>(null);
@@ -49,11 +62,6 @@ export function Scene() {
               <source media="(min-aspect-ratio: 1/1)" srcSet="./images/scene-table-wide.webp" />
               <img src="./images/scene-table-tall.webp" alt="" />
             </picture>
-            <div className="parts">
-              <Img name="part-saucer" className="saucer" />
-              <Img name="part-cup" className="cup" />
-              <Img name="part-chai" className="chai" />
-            </div>
             <img
               src="./images/cup-whole.webp"
               alt="Doodh patti ka cup aur saucer"
@@ -61,6 +69,7 @@ export function Scene() {
               fetchPriority="high"
               draggable={false}
             />
+            <Stack />
           </div>
           <div className="dusk" />
           <div className="dusk low" />
@@ -71,8 +80,8 @@ export function Scene() {
             <Img name="near-pod2" className="n4" />
           </div>
           <div className="tags" aria-hidden="true">
-            {PARTS.map((p) => (
-              <span key={p.id} data-part={p.id}>
+            {INGREDIENTS.map((p) => (
+              <span key={p.id}>
                 <i />
                 <b>{p.name}</b>
               </span>
@@ -104,15 +113,27 @@ export function Scene() {
       {/* Reduced motion ya bohat chhoti window: wahi cheez aik ruki hui tasveer mein */}
       <section className="still">
         <p>{line}</p>
-        <figure>
+        <figure
+          style={{ height: u(1370 - STACK_TOP), '--sky': u(700 - STACK_TOP) } as CSSProperties}
+        >
           <Img name="scene-table-wide" className="table" />
-          {PARTS.map((p) => <Img key={p.id} name={`part-${p.id}`} className={p.id} />).reverse()}
-          {PARTS.map((p) => (
-            <span key={p.id} data-part={p.id}>
-              <i />
-              <b>{p.name}</b>
-            </span>
-          ))}
+          <div className="rest">
+            <Img name="cup-whole" className="whole" />
+            <Stack />
+            {INGREDIENTS.map((p) => (
+              <span
+                key={p.id}
+                style={{
+                  left: u(p.x + p.w + 14),
+                  top: u(p.y + p.h / 2 - 690),
+                  width: u(NAME_X - p.x - p.w - 14),
+                }}
+              >
+                <i />
+                <b>{p.name}</b>
+              </span>
+            ))}
+          </div>
         </figure>
       </section>
 

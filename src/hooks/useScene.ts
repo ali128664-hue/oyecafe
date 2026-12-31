@@ -1,16 +1,18 @@
 import { useEffect, type RefObject } from 'react';
+import { INGREDIENTS, NAME_X, STACK_TOP, SUNK } from '../lib/ingredients';
 
 /** Photo ke naap (scripts/make-scene.py): cup ka upar, saucer ka neeche, chaurai. */
 const TOP = 698;
 const BOTTOM = 1320;
 const HALF = 412;
-/** Hisse kitna upar uthte hain, photo ke pixel mein. */
-const LIFT = { chai: 540, cup: 320 };
-const OPEN_TOP = 730 - LIFT.chai;
 /** Is se aage photo narm parne lagti hai. */
 const SHARP = 1.12;
 /** Kitni screen ka scroll. CSS mein .track ki lambai is se milti hai. */
-const LENGTH = 3.5;
+const LENGTH = 4;
+/** Har cheez apni jagah kab pohanchti hai, aur wapas kab dooba hoti hai. */
+const RISE = [1.7, 2.62] as const;
+const SINK = [3.3, 3.8] as const;
+const POUR = [2.6, 2.82, 3.2, 3.36] as const;
 
 const step = (t: number, a: number, b: number) => {
   const x = Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -44,9 +46,8 @@ export function useScene(ref: RefObject<HTMLDivElement | null>) {
     const names = [...track.querySelectorAll<SVGElement>('.name')];
     const rig = $('.rig');
     const whole = $('.whole');
-    const parts = $('.parts');
-    const cup = $('.parts .cup');
-    const chai = $('.parts .chai');
+    const stack = $('.stack');
+    const items = $$('.stack img');
     const near = $$('.near img');
     const tags = $$('.tags span');
     const line = $('.closeline');
@@ -102,20 +103,14 @@ export function useScene(ref: RefObject<HTMLDivElement | null>) {
       }
 
       // khula hua shot
-      const names_ = Math.max(...tags.map((t) => t.offsetWidth));
-      const span = BOTTOM - OPEN_TOP;
-      const pad = Math.max(10, W * 0.025);
-      const uo = Math.min(
-        (floor - nav) / span,
-        wide ? (W - 2 * names_ - 60) / 825 : (W - pad - names_ - 8) / 825,
-        SHARP,
-      );
+      const names_ = Math.max(...tags.map((t) => (t.lastElementChild as HTMLElement).offsetWidth));
+      const span = BOTTOM - STACK_TOP;
+      const uo = Math.min((floor - nav) / span, SHARP);
+      // cup aur naam mil kar beech mein
+      const right = Math.max(HALF, NAME_X - 498 + names_ / uo);
+      const x = wide ? W / 2 : W / 2 - ((right - HALF) / 2) * uo;
       const spare = floor - nav - span * uo;
-      open = {
-        u: uo,
-        x: wide ? W / 2 : pad + HALF * uo,
-        y: nav + spare * (wide ? 0.5 : 0.6) + (TOP - OPEN_TOP) * uo,
-      };
+      open = { u: uo, x, y: nav + spare * 0.6 + (TOP - STACK_TOP) * uo };
     };
 
     const show = (el: HTMLElement | SVGElement, o: number) => {
@@ -133,10 +128,10 @@ export function useScene(ref: RefObject<HTMLDivElement | null>) {
       const cam =
         t < 1.5
           ? between(start, close, zoom)
-          : t < 3
-            ? between(close, open, step(t, 1.54, 2))
-            : between(open, start, step(t, 3.06, LENGTH));
-      const away = t < 1.5 ? zoom : 1 - step(t, 3.06, LENGTH);
+          : t < 3.3
+            ? between(close, open, step(t, 1.52, 2.05))
+            : between(open, start, step(t, 3.4, LENGTH));
+      const away = t < 1.5 ? zoom : 1 - step(t, 3.4, LENGTH);
 
       rig.style.transform = `translate3d(${cam.x - start.x + mx * 5}px, ${cam.y - start.y + my * 3}px, 0) scale(${cam.u / start.u})`;
       wall.style.transform = `translate3d(${mx * 1.2}px, ${my * 0.8}px, 0) scale(${1 + 0.06 * away})`;
@@ -153,29 +148,35 @@ export function useScene(ref: RefObject<HTMLDivElement | null>) {
         show(el, 1 - step(away, 0.3, 0.8));
       });
       dusk.style.opacity = String(1 - step(away, 0, 0.25));
-      for (const el of quiet) show(el, 1 - step(away, 0.02, 0.18));
+      for (const el of quiet) show(el, 1 - step(away, 0.02, 0.12));
 
       show(line, step(t, 0.98, 1.2) - step(t, 1.42, 1.54));
 
-      // khulna aur band hona
-      const up = (a: number, b: number, c: number, d: number) => step(t, a, b) - step(t, c, d);
-      chai.style.transform = `translate3d(0, ${-LIFT.chai * start.u * up(1.84, 2.2, 3.12, 3.36)}px, 0)`;
-      cup.style.transform = `translate3d(0, ${-LIFT.cup * start.u * up(2.04, 2.4, 2.95, 3.22)}px, 0)`;
-      show(parts, t > 1.68 && t < 3.46 ? 1 : 0);
-      show(whole, 1 - step(t, 1.72, 1.82) + step(t, 3.37, 3.45));
+      // cheezein aik qataar mein chai se nikalti hain, aur usi raaste wapas; peeche wali zara dheere
+      const deep = 1 - step(t, ...RISE) + step(t, ...SINK);
+      items.forEach((el, i) => {
+        if (i === items.length - 1) {
+          // doodh dhaar ki tarah upar se girta hai
+          const from = step(t, POUR[2], POUR[3]) * 100;
+          const to = (1 - step(t, POUR[0], POUR[1])) * 100;
+          el.style.clipPath = `inset(${from}% -5% ${to}% -5%)`;
+          el.style.visibility = from > 99.5 || to > 99.5 ? 'hidden' : 'inherit';
+          return;
+        }
+        el.style.transform = `translate3d(0, ${SUNK * start.u * deep * (1 + 0.05 * i)}px, 0)`;
+      });
+      show(stack, deep < 0.999 ? 1 : 0);
 
-      const at: Record<string, [number, number, number]> = {
-        chai: [735, 806 - LIFT.chai, 2.2],
-        cup: [904, 872 - LIFT.cup, 2.38],
-        saucer: [911, 1094, 2.5],
-      };
-      for (const el of tags) {
-        const [px, py, from] = at[el.dataset.part!];
-        const o = step(t, from, from + 0.1) - step(t, 2.86, 2.94);
-        el.style.transform = `translate3d(${cam.x + (px - 498) * cam.u + 6}px, ${cam.y + (py - TOP) * cam.u}px, 0) translateY(-50%)`;
+      tags.forEach((el, i) => {
+        const p = INGREDIENTS[i];
+        const from = 2.3 + i * 0.07;
+        const o = step(t, from, from + 0.09) - step(t, 3.12, 3.2);
+        const left = p.x + p.w + 14;
+        el.style.transform = `translate3d(${cam.x + (left - 498) * cam.u}px, ${cam.y + (p.y + p.h / 2 - TOP) * cam.u}px, 0) translateY(-50%)`;
+        el.style.width = `${(NAME_X - left) * cam.u}px`;
         show(el, o);
         (el.firstElementChild as HTMLElement).style.transform = `scaleX(${o})`;
-      }
+      });
     };
 
     const tick = () => {

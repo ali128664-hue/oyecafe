@@ -98,8 +98,19 @@
 .cols #paratha {
   grid-area: 1 / 2 / 3 / 3;
 }
-.ph[data-one] img {
-  width: 100%;
+.grp .ph {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.grp .ph img {
+  aspect-ratio: 1;
+  object-position: 22% 50%;
+}
+.grp .ph[data-one] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.grp .ph[data-one] img {
+  aspect-ratio: 3 / 2;
 }
 .spin {
   display: grid;

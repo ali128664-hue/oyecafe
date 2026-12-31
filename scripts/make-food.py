@@ -88,3 +88,5 @@ hide = ((cv2.dilate((hull > 0.02).astype('uint8'), K(9)) > 0) & (y > 1170)).asty
 q = p.copy(); fill = cv2.resize(p[1222:1262][::-1].astype('uint8'), (sh[1], 40)).astype(float)  # chhupa hua kinara: neeche wali patti ulti
 q[1182:1222][hide[1182:1222] > 0] = fill[hide[1182:1222] > 0]
 save('la-base', q, base)
+# band paratha: make-dishes.py isay popup ki photo mein lagata hai
+c = load('photos/paratha-band.png'); save('../../photos/band-kata', c, solid(((c.max(2) - c.min(2)) > 14) | (c.min(2) < 225)))

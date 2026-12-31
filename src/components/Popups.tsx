@@ -74,9 +74,14 @@ function ItemPopup({ id }: { id: string }) {
   };
   return (
     <>
-      {item.image && (
-        <Photo name={item.image} alt={item.name} width={820} height={547} className="top" eager />
-      )}
+      <Photo
+        name={`dish-${id}`}
+        alt={fullName(id)}
+        width={900}
+        height={600}
+        className="top"
+        eager
+      />
       <h2>{fullName(id)}</h2>
       <p>{item.note}</p>
       <div className="chips">

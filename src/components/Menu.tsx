@@ -26,7 +26,13 @@ export function Menu() {
                 ) : (
                   <div className="ph" data-tilt data-one={section.images.length === 1 || undefined}>
                     {section.images.map((name) => (
-                      <Photo key={name} name={name} alt={section.title} width={1300} height={867} />
+                      <Photo
+                        key={name}
+                        name={`dish-${name}`}
+                        alt={section.title}
+                        width={900}
+                        height={600}
+                      />
                     ))}
                   </div>
                 )}

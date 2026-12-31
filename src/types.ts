@@ -18,13 +18,13 @@ export interface MenuItem {
   price: number;
   note: string;
   soldOut?: boolean;
-  image?: string;
   options?: string[][];
 }
 
 export interface MenuSection {
   id: string;
   title: string;
+  /** public/images/dish-<naam>.webp */
   images: string[];
   options: string[][];
   items: MenuItem[];

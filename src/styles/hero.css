@@ -458,11 +458,6 @@ body {
     transform: translateY(-50%);
   }
 }
-/* Din ki tasveeren isi lamp ki roshni mein */
-.ph img,
-.sheet .top {
-  filter: brightness(0.78) sepia(0.28) saturate(1.15);
-}
 /* Sections ke beech koi lakeer nahi */
 .facts,
 .deals,

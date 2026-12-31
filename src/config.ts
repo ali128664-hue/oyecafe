@@ -28,9 +28,9 @@ export const MENU: MenuSection[] = [
     id: 'chai',
     title: 'Chai',
     options: [['Cheeni kam', 'Cheeni zyada', 'Baghair cheeni'], ['Strong']],
-    images: ['chai', 'chai2'],
+    images: ['chai'],
     items: [
-      { id: 'dp', image: 'chai', name: 'Doodh patti', price: 100, note: 'Pani ka qatra nahi' },
+      { id: 'dp', name: 'Doodh patti', price: 100, note: 'Pani ka qatra nahi' },
       { id: 'kk', full: 'karak chai', name: 'Karak', price: 120, note: 'Imtihan wali' },
       {
         id: 'el',
@@ -46,11 +46,10 @@ export const MENU: MenuSection[] = [
     id: 'paratha',
     title: 'Paratha',
     options: [['Mirch kam', 'Mirch zyada'], ['Ghee kam'], ['Khasta']],
-    images: ['lachha', 'anda'],
+    images: [],
     items: [
       {
         id: 'sd',
-        image: 't0',
         options: PLAIN,
         name: 'Sada',
         full: 'sada paratha',
@@ -59,7 +58,6 @@ export const MENU: MenuSection[] = [
       },
       {
         id: 'lc',
-        image: 'lachha',
         options: PLAIN,
         name: 'Lachha',
         full: 'lachha paratha',
@@ -68,7 +66,6 @@ export const MENU: MenuSection[] = [
       },
       {
         id: 'an',
-        image: 'anda',
         name: 'Anda',
         full: 'anda paratha',
         price: 170,
@@ -76,7 +73,6 @@ export const MENU: MenuSection[] = [
       },
       {
         id: 'al',
-        image: 't1',
         name: 'Aloo',
         full: 'aloo paratha',
         price: 180,
@@ -91,7 +87,6 @@ export const MENU: MenuSection[] = [
       },
       {
         id: 'hp',
-        image: 'hostel',
         name: 'Hostel Paratha',
         full: 'Hostel Paratha',
         price: 480,
@@ -103,11 +98,11 @@ export const MENU: MenuSection[] = [
     id: 'roll',
     title: 'Roll',
     options: [['Mirch kam', 'Mirch zyada'], ['Pyaz nahi']],
-    images: ['roll'],
+    images: ['ra', 're', 'rc'],
     items: [
-      { id: 'ra', image: 'roll', name: 'Aloo chatni roll', price: 200, note: 'Chalte chalte khao' },
-      { id: 're', image: 'roll', name: 'Anda roll', price: 220, note: 'Subah ki class wala' },
-      { id: 'rc', image: 'roll', name: 'Chicken roll', price: 320, note: 'Lachha parathay mein' },
+      { id: 'ra', name: 'Aloo chatni roll', price: 200, note: 'Chalte chalte khao' },
+      { id: 're', name: 'Anda roll', price: 220, note: 'Subah ki class wala' },
+      { id: 'rc', name: 'Chicken roll', price: 320, note: 'Lachha parathay mein' },
       // Koi cheez khatam ho to us line mein likhein: soldOut: true
     ],
   },

@@ -16,15 +16,19 @@ import {
   totalOf,
   whatsappLink,
 } from '../lib/order';
+import { OrderPanel } from './OrderPanel';
 import { Photo } from './Photo';
+import { Thali } from './Thali';
 
 /** Phone par neeche se aata hai, laptop par beech mein. */
 function Dialog({
   label,
+  className,
   onClose,
   children,
 }: {
   label: string;
+  className: string;
   onClose: () => void;
   children: ReactNode;
 }) {
@@ -41,7 +45,7 @@ function Dialog({
   return (
     <dialog
       ref={ref}
-      className="sheet"
+      className={className}
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault();
@@ -119,7 +123,9 @@ function PromoPopup({ deal, title }: { deal: string; title: string }) {
   const full = totalOf(combo.items);
   return (
     <>
-      <Photo name={combo.image} alt="" width={820} height={820} className="top" eager />
+      <div className="top">
+        <Thali items={combo.items} label="" />
+      </div>
       <h2>{title}</h2>
       <p>
         {combo.deal.name}: {describe(combo.items)}.
@@ -183,7 +189,7 @@ function ReviewPopup({ code }: { code: string }) {
         >
           WhatsApp par bhejo
         </a>
-        <button className="btn alt" onClick={() => setSheet(null)}>
+        <button className="btn alt" onClick={() => setSheet({ kind: 'cart' })}>
           Badalna hai
         </button>
       </div>
@@ -256,6 +262,7 @@ function usePromo() {
 const LABEL = (s: Sheet) =>
   ({
     item: s.kind === 'item' ? nameOf(s.id) : '',
+    cart: 'Aap ka order',
     promo: 'Deal',
     review: 'Order check karo',
     sent: 'Order bhejna',
@@ -264,9 +271,19 @@ const LABEL = (s: Sheet) =>
 export function Popups() {
   const { sheet, setSheet } = useOrder();
   usePromo();
+  // Purane #order wale link bhi cart kholein.
+  useEffect(() => {
+    if (location.hash === '#order') setSheet({ kind: 'cart' });
+  }, [setSheet]);
   if (!sheet) return null;
   return (
-    <Dialog key={sheet.kind} label={LABEL(sheet)} onClose={() => setSheet(null)}>
+    <Dialog
+      key={sheet.kind}
+      label={LABEL(sheet)}
+      className={sheet.kind === 'cart' ? 'sheet cart' : 'sheet'}
+      onClose={() => setSheet(null)}
+    >
+      {sheet.kind === 'cart' && <OrderPanel />}
       {sheet.kind === 'item' && <ItemPopup id={sheet.id} />}
       {sheet.kind === 'promo' && <PromoPopup deal={sheet.deal} title={sheet.title} />}
       {sheet.kind === 'review' && <ReviewPopup code={sheet.code} />}

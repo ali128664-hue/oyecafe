@@ -6,6 +6,7 @@ import { App } from './App';
 import './styles/site.css';
 import './styles/app.css';
 import './styles/hero.css';
+import './styles/food.css';
 
 const root = document.getElementById('root')!;
 const app = (

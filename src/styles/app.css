@@ -25,7 +25,8 @@
     border-top: 1px solid var(--line);
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
-  .tabs a {
+  .tabs a,
+  .tabs button {
     position: relative;
     display: grid;
     justify-items: center;
@@ -36,7 +37,15 @@
     line-height: 1.2;
     text-decoration: none;
   }
-  .tabs a:active {
+  .tabs button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .tabs a:active,
+  .tabs button:active {
     color: var(--accent);
   }
   .tabs svg {

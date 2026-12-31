@@ -3,7 +3,7 @@ import { CAFE, MENU } from '../config';
 import { useStored } from '../hooks/useStored';
 import { billMessage, exists, rupees, splitBill, whatsappLink } from '../lib/order';
 import type { BillRow } from '../types';
-import { Photo } from './Photo';
+import { Roti } from './Roti';
 
 const SAMPLE: BillRow[] = [
   { key: 1, person: 'Ali', item: 'hp' },
@@ -46,13 +46,7 @@ export function BillSplit() {
             bhej do.
           </p>
           <p>Ye naam misaal ke hain, mita kar apne likho.</p>
-          <Photo
-            className="mix"
-            name="mix"
-            alt="Do cup chai, aloo paratha aur lachha paratha"
-            width={1300}
-            height={867}
-          />
+          <Roti shares={shares} />
         </div>
         <div>
           <div className="reg">

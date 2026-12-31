@@ -12,9 +12,11 @@ import { Signature } from './components/Signature';
 import { TabBar } from './components/TabBar';
 import { TableBanner } from './components/TableBanner';
 import { OrderProvider, useOrder } from './hooks/useOrder';
+import { useTilt } from './hooks/useTilt';
 
 function Page() {
   const { table, toast } = useOrder();
+  useTilt();
   return (
     <div className={table ? 'at-table' : undefined}>
       <Header />

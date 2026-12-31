@@ -459,39 +459,18 @@ body {
   }
 }
 /* Din ki tasveeren isi lamp ki roshni mein */
-.d img,
 .ph img,
-.star img,
-.mix,
-.shots img,
 .sheet .top {
   filter: brightness(0.78) sepia(0.28) saturate(1.15);
 }
-.d.off img {
-  filter: grayscale(1) brightness(0.6);
-}
 /* Sections ke beech koi lakeer nahi */
 .facts,
-.star,
 .deals,
 .faq,
 .menu,
 .tbl {
   background: var(--page);
   color: var(--ink);
-}
-.star > .t {
-  background: var(--card);
-}
-.star {
-  align-items: stretch;
-}
-.star > .t {
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
 }
 .nav {
   background: var(--page);
@@ -505,9 +484,4 @@ body {
 ::placeholder {
   color: var(--soft);
   opacity: 1;
-}
-.star .btn {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--page);
 }

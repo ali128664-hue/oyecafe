@@ -41,8 +41,29 @@ export function OrderPanel() {
     if (!problem) setSheet({ kind: 'review', code: newCode() });
   };
 
+  if (!lines.length)
+    return (
+      <div className="slip">
+        <h2>Aap ka order</h2>
+        <p>Abhi khali hai. Menu ya deals se kuch chuno.</p>
+        <div className="foot">
+          {canRepeat && (
+            <button className="btn" onClick={() => setBasket(last)}>
+              Pichla order dohrao
+            </button>
+          )}
+          <a className="btn" href="#menu" onClick={() => setSheet(null)}>
+            Menu dekho
+          </a>
+          <a className="btn alt" href="#deals" onClick={() => setSheet(null)}>
+            Deals dekho
+          </a>
+        </div>
+      </div>
+    );
+
   return (
-    <aside className="slip" id="order">
+    <div className="slip">
       <h2>Aap ka order</h2>
       <ul>
         {lines.map(([id, qty]) => (
@@ -51,7 +72,21 @@ export function OrderPanel() {
               {qty} × {nameOf(id)}
               {notes[id]?.length > 0 && <em>{notes[id].join(', ')}</em>}
             </span>
-            <span>
+            <span className="qty">
+              <button
+                className="link rm"
+                aria-label={`${nameOf(id)} kam karo`}
+                onClick={() => change(id, -1)}
+              >
+                −
+              </button>
+              <button
+                className="link rm"
+                aria-label={`${nameOf(id)} barhao`}
+                onClick={() => change(id, 1)}
+              >
+                +
+              </button>
               {rupees(priceOf(id) * qty)}{' '}
               <button
                 className="link rm"
@@ -69,13 +104,7 @@ export function OrderPanel() {
             <span>{rupees(fee)}</span>
           </li>
         )}
-        {!lines.length && <li>Abhi khali hai. Menu ya deals se kuch chuno.</li>}
       </ul>
-      {canRepeat && (
-        <button className="link" onClick={() => setBasket(last)}>
-          Pichla order dohrao
-        </button>
-      )}
       <div className="sum num">
         <span>Total</span>
         <span>{rupees(totalOf(basket) + fee)}</span>
@@ -163,6 +192,6 @@ export function OrderPanel() {
         <small>Abhi cafe band hai. Order {hourLabel(CAFE.openHour)} ke baad banega.</small>
       )}
       {IS_DRAFT && <small>Rates abhi sample hain.</small>}
-    </aside>
+    </div>
   );
 }

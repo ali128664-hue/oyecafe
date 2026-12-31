@@ -1,7 +1,7 @@
 import { COMBOS } from '../config';
 import { useOrder } from '../hooks/useOrder';
 import { comboSoldOut, describe, rupees, totalOf } from '../lib/order';
-import { Photo } from './Photo';
+import { Thali } from './Thali';
 
 export function Deals() {
   const { basket, change } = useOrder();
@@ -17,8 +17,8 @@ export function Deals() {
             const gone = comboSoldOut(combo);
             const inOrder = basket[deal.id] ?? 0;
             return (
-              <article key={deal.id} className={gone ? 'd off' : 'd'}>
-                <Photo name={combo.image} alt="" width={820} height={820} />
+              <article key={deal.id} className={gone ? 'd off' : 'd'} data-tilt>
+                <Thali items={combo.items} label={`${deal.name} ki thali`} drop />
                 <div>
                   <h3>{deal.name}</h3>
                   <p>{describe(combo.items)}</p>

@@ -16,12 +16,11 @@ const TABS: { href: string; label: string; icon: ReactNode }[] = [
     label: 'Hisaab',
     icon: <path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" />,
   },
-  { href: '#order', label: 'Order', icon: <path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /> },
 ];
 
 /** Phone par neeche app jaisi patti. */
 export function TabBar() {
-  const { basket } = useOrder();
+  const { basket, setSheet } = useOrder();
   const count = countOf(basket);
   return (
     <nav className="tabs" aria-label="App">
@@ -31,9 +30,15 @@ export function TabBar() {
             {t.icon}
           </svg>
           {t.label}
-          {t.href === '#order' && count > 0 && <b aria-label={`${count} cheezein`}>{count}</b>}
         </a>
       ))}
+      <button aria-haspopup="dialog" onClick={() => setSheet({ kind: 'cart' })}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" />
+        </svg>
+        Order
+        {count > 0 && <b aria-label={`${count} cheezein`}>{count}</b>}
+      </button>
     </nav>
   );
 }

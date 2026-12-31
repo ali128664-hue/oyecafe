@@ -115,34 +115,30 @@ export const MENU: MenuSection[] = [
 
 /** Budget slider ki thaliyan, saste se mehnge. Jis mein `deal` hai wo Deals mein bhi aati hai. */
 export const COMBOS: Combo[] = [
-  { title: 'Akela banda', people: 1, image: 't0', items: { dp: 1, sd: 1 } },
-  { title: 'Akela, magar bhooka', people: 1, image: 't1', items: { dp: 1, al: 1 } },
+  { title: 'Akela banda', people: 1, items: { dp: 1, sd: 1 } },
+  { title: 'Akela, magar bhooka', people: 1, items: { dp: 1, al: 1 } },
   {
     title: 'Poora nashta',
     people: 1,
-    image: 't2',
     items: { kk: 1, an: 1, sd: 1 },
     deal: { id: 'd1', name: 'Oye Uth Ja', price: 330 },
   },
   {
     title: 'Do dost',
     people: 2,
-    image: 't3',
     items: { dp: 2, al: 1, lc: 1 },
     deal: { id: 'd2', name: 'Oye Yaar', price: 450 },
   },
-  { title: 'Do dost, aik Hostel Paratha', people: 2, image: 't4', items: { dp: 2, hp: 1 } },
+  { title: 'Do dost, aik Hostel Paratha', people: 2, items: { dp: 2, hp: 1 } },
   {
     title: 'Teen dost',
     people: 3,
-    image: 't5',
     items: { dp: 3, hp: 1, al: 1 },
     deal: { id: 'd3', name: 'Oye Teeno', price: 850 },
   },
   {
     title: 'Poora kamra',
     people: 4,
-    image: 't6',
     items: { dp: 4, hp: 1, al: 1, an: 1, lc: 2 },
     deal: { id: 'd4', name: 'Oye Sab Aao', price: 1290 },
   },

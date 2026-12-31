@@ -22,6 +22,7 @@ const EMPTY_FORM: OrderForm = {
 };
 
 export type Sheet =
+  | { kind: 'cart' }
   | { kind: 'item'; id: string }
   | { kind: 'promo'; deal: string; title: string }
   | { kind: 'review'; code: string }

@@ -1,0 +1,431 @@
+/* Thali upar se: deals, budget, popup */
+.thali,
+.roti {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: radial-gradient(75% 75% at 34% 26%, #5c3216, #2a1609 62%, #180c05);
+}
+.thali {
+  perspective: 900px;
+}
+.board {
+  position: absolute;
+  inset: 0;
+}
+.plate {
+  position: absolute;
+  left: 11%;
+  top: 11%;
+  width: 78%;
+}
+.f {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.3, 1),
+    left 0.45s,
+    top 0.45s,
+    width 0.45s,
+    opacity 0.3s;
+}
+.f::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translate(5%, 8%);
+  background: radial-gradient(closest-side, #0a0401e0 78%, #0a040100);
+}
+.f img {
+  position: relative;
+  width: 100%;
+  animation: land 0.45s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.f.gone {
+  opacity: 0;
+  transform: translate(-50%, -90%) scale(1.5);
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: translateY(-40%) scale(1.5);
+  }
+}
+.drop .board {
+  transform: rotateX(calc((1 - var(--p, 1)) * 42deg));
+}
+.drop .f {
+  /* baari baari: har cheez apne number par utarti hai */
+  --k: clamp(0, var(--p, 1) * (1 + var(--n) * 0.6) - var(--i) * 0.6, 1);
+  transition: none;
+  opacity: calc(var(--k) * 2.5);
+  transform: translate(-50%, calc(-50% - (1 - var(--k)) * 70%))
+    scale(calc(1 + (1 - var(--k)) * 0.7)) rotate(calc((1 - var(--k)) * -60deg));
+}
+.drop .f img {
+  animation: none;
+}
+.drop .f.gone {
+  display: none;
+}
+.d.off .thali {
+  filter: grayscale(1) brightness(0.6);
+}
+.deals .d {
+  background: var(--card);
+}
+.sheet .top:has(.thali) {
+  aspect-ratio: 1;
+  filter: none;
+}
+
+/* Mouse ya ungli ki taraf jhukna */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* Menu */
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(28px, 5vw, 72px);
+}
+.cols #paratha {
+  grid-area: 1 / 2 / 3 / 3;
+}
+.ph[data-one] img {
+  width: 100%;
+}
+.spin {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: center;
+  gap: 4%;
+  margin-bottom: 20px;
+  padding: 7% 5% 5%;
+  border-radius: 10px;
+  background: radial-gradient(75% 90% at 34% 16%, #5c3216, #2a1609 62%, #180c05);
+}
+.spin button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.spin img {
+  width: 100%;
+  margin-bottom: 10px;
+  transform: rotate(var(--r, 0deg));
+}
+.spin button:nth-child(2) img {
+  transform: rotate(calc(var(--r, 0deg) * -1));
+}
+@media (max-width: 820px) {
+  .cols {
+    display: block;
+  }
+}
+
+/* Hisaab: sab ke hisse ka tukra */
+.roti {
+  margin-top: 26px;
+  max-width: 460px;
+  border-radius: 10px;
+}
+.tukra {
+  position: absolute;
+  inset: 17%;
+  transform: translate(
+    calc(var(--dx) * (0.3 + var(--p, 1) * 0.7)),
+    calc(var(--dy) * (0.3 + var(--p, 1) * 0.7))
+  );
+  transition: transform 0.35s;
+}
+.tukra img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: clip-path 0.35s;
+}
+.tukra b {
+  position: absolute;
+  max-width: 46%;
+  padding: 3px 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #100702e6;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+/* Budget ki thali */
+.shots .thali {
+  border-radius: 10px;
+}
+
+/* Hostel Paratha: parat dar parat */
+.unfold {
+  --pin: 0;
+  --h: max(100svh, 640px);
+  height: calc(var(--h) * (1 + var(--pin)));
+  background: var(--page);
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .unfold {
+    --pin: 2.45;
+    --h: 100svh;
+  }
+  .at-table .unfold {
+    --pin: 0;
+    --h: max(100svh, 640px);
+  }
+}
+.stage {
+  position: sticky;
+  top: 0;
+  height: var(--h);
+  overflow: hidden;
+  background: radial-gradient(60% 55% at 50% 58%, #4a2811, #241208 55%, var(--page));
+}
+.lay,
+.tag,
+.shade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  visibility: hidden;
+}
+.lay {
+  width: 400px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.shade {
+  width: 400px;
+  height: 60px;
+  margin-top: -30px;
+  transform-origin: 0 50%;
+  background: radial-gradient(closest-side, #070301 20%, #07030100);
+}
+[data-on] .lay,
+[data-on] .shade {
+  visibility: visible;
+}
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tag i {
+  flex: none;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.tag b {
+  font-size: clamp(15px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+/* `contents`: offsetTop seedha stage se naapa jata hai */
+.stage .t {
+  display: contents;
+}
+.stage h2 {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: calc(90px + env(safe-area-inset-top, 0px));
+  text-align: center;
+  font-size: clamp(38px, 11vw, 60px);
+}
+.buy2 {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+.about2 {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: calc(146px + env(safe-area-inset-bottom, 0px));
+  margin: auto;
+  max-width: 420px;
+  text-align: center;
+}
+.buy2 .rate {
+  font-size: 38px;
+  color: var(--accent);
+}
+@media (min-width: 761px) and (max-width: 899px) {
+  .buy2 {
+    bottom: 26px;
+  }
+  .about2 {
+    bottom: 92px;
+  }
+}
+@media (min-width: 900px) {
+  .stage {
+    background: radial-gradient(45% 60% at 70% 55%, #4a2811, #241208 55%, var(--page));
+  }
+  .stage h2,
+  .about2,
+  .buy2 {
+    left: max(5vw, 16px, (100vw - 1240px) / 2 + 5vw);
+    right: auto;
+    width: 32vw;
+    max-width: 440px;
+    margin: 0;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .stage h2 {
+    top: auto;
+    bottom: calc(50% + 40px);
+    font-size: clamp(52px, 6vw, 92px);
+  }
+  .about2 {
+    bottom: auto;
+    top: calc(50% - 14px);
+    font-size: 19px;
+  }
+  .buy2 {
+    bottom: auto;
+    top: calc(50% + 108px);
+  }
+  .buy2 .rate {
+    font-size: 46px;
+  }
+}
+
+/* Aakhri cup */
+.last {
+  --u: min(0.092vw, 0.62px);
+  position: relative;
+  height: calc(860 * var(--u));
+  overflow: hidden;
+}
+.last > * {
+  position: absolute;
+  max-width: none;
+}
+.last .mez {
+  left: calc(50% - 2800 * var(--u));
+  top: calc(350 * var(--u));
+  width: calc(5600 * var(--u));
+}
+.last .cup {
+  left: calc(50% - 498 * var(--u));
+  top: calc(110 * var(--u));
+  width: calc(1024 * var(--u));
+  transform-origin: 48% 98%;
+  transform: scale(calc(0.7 + var(--p, 1) * 0.3));
+}
+.steam {
+  left: calc(50% - 160 * var(--u));
+  top: 0;
+  width: calc(320 * var(--u));
+  height: calc(250 * var(--u));
+  opacity: var(--p, 1);
+}
+.steam i {
+  position: absolute;
+  bottom: 0;
+  left: 14%;
+  width: 22%;
+  height: 90%;
+  border-radius: 50%;
+  background: linear-gradient(to top, #f5dfc600, #f5dfc670 45%, #f5dfc600);
+  filter: blur(7px);
+  opacity: 0;
+  animation: bhaap 5s linear infinite;
+}
+.steam i:nth-child(2) {
+  left: 40%;
+  animation-delay: -1.7s;
+}
+.steam i:nth-child(3) {
+  left: 64%;
+  animation-delay: -3.3s;
+}
+@keyframes bhaap {
+  0% {
+    opacity: 0;
+    transform: translateY(18%) scaleX(0.7);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22%, -26%) scaleX(1.7) rotate(7deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .steam i {
+    opacity: 0.8;
+  }
+}
+
+/* Cart: laptop par side se, phone par neeche se */
+.sheet.cart {
+  width: min(440px, 100vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  border-radius: 18px 0 0 18px;
+  animation-name: side;
+}
+@keyframes side {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+.cart .slip h2 {
+  padding-right: 52px;
+}
+.cart .slip p {
+  margin-top: 12px;
+}
+.cart .qty {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.cart .rm {
+  min-width: 32px;
+  min-height: 36px;
+}
+@media (max-width: 600px) {
+  .sheet.cart {
+    width: 100vw;
+    height: fit-content;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-radius: 20px 20px 0 0;
+    animation-name: pop;
+  }
+}

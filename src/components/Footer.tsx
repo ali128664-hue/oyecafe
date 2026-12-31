@@ -1,13 +1,33 @@
+import { useRef } from 'react';
 import { CAFE, IS_DRAFT } from '../config';
+import { useProgress } from '../hooks/useScroll';
 import { hoursText } from '../lib/hours';
 import { whatsappLink } from '../lib/order';
 
 const phone = `+${CAFE.whatsapp.replace(/^(92)(\d{3})(\d+)$/, '$1 $2 $3')}`;
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Oye Cafe ${CAFE.area}`)}`;
 
+/** Page ke aakhir mein wahi cup, garam. */
+function Last() {
+  const ref = useRef<HTMLDivElement>(null);
+  useProgress(ref, 0.45);
+  return (
+    <div className="last" ref={ref} aria-hidden="true">
+      <img className="mez" src="./images/scene-table-wide.webp" alt="" loading="lazy" />
+      <span className="steam">
+        <i />
+        <i />
+        <i />
+      </span>
+      <img className="cup" src="./images/cup-whole.webp" alt="" loading="lazy" />
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="end dark" id="pata">
+      <Last />
       <div className="wrap">
         <div>
           <h2>Oye, aa jao! Chai rakhi hai</h2>

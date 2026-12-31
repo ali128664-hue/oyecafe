@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BUDGET, COMBOS } from '../config';
+import { BUDGET } from '../config';
 import { useOrder } from '../hooks/useOrder';
 import { comboBasket, comboPrice, describe, pickCombo, rupees } from '../lib/order';
-import { Photo } from './Photo';
+import { Thali } from './Thali';
 
 export function Budget() {
-  const { setBasket } = useOrder();
+  const { setBasket, setSheet } = useOrder();
   const [budget, setBudget] = useState(BUDGET.start);
   const combo = pickCombo(budget);
   const price = comboPrice(combo);
@@ -37,21 +37,18 @@ export function Budget() {
             </b>
             {describe(combo.items)}.{left > 0 && ` Bache ${rupees(left)}.`}
           </p>
-          <a className="btn" href="#order" onClick={() => setBasket(comboBasket(combo))}>
+          <button
+            className="btn"
+            onClick={() => {
+              setBasket(comboBasket(combo));
+              setSheet({ kind: 'cart' });
+            }}
+          >
             Yehi order karna hai
-          </a>
+          </button>
         </div>
         <div className="shots">
-          {COMBOS.map((c) => (
-            <Photo
-              key={c.image}
-              name={c.image}
-              alt={c === combo ? `${c.title} ki thali` : ''}
-              className={c === combo ? 'on' : undefined}
-              width={820}
-              height={820}
-            />
-          ))}
+          <Thali items={combo.items} label={`${combo.title} ki thali`} />
         </div>
       </div>
     </section>

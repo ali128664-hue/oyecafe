@@ -39,7 +39,6 @@ export type Notes = Record<string, string[]>;
 export interface Combo {
   title: string;
   people: number;
-  image: string;
   items: Basket;
   deal?: { id: string; name: string; price: number };
 }

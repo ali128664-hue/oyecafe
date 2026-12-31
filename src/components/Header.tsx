@@ -4,7 +4,7 @@ import { countOf } from '../lib/order';
 import { Photo } from './Photo';
 
 export function Header() {
-  const { basket, table } = useOrder();
+  const { basket, table, setSheet } = useOrder();
   const atTop = useAtTop();
   const count = countOf(basket);
   return (
@@ -35,9 +35,9 @@ export function Header() {
             Location
           </a>
         )}
-        <a className="btn" href="#order">
+        <button className="btn" aria-haspopup="dialog" onClick={() => setSheet({ kind: 'cart' })}>
           Order{count > 0 && ` (${count})`}
-        </a>
+        </button>
       </div>
     </nav>
   );

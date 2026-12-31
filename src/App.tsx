@@ -4,10 +4,10 @@ import { Deals } from './components/Deals';
 import { Faq } from './components/Faq';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
 import { InstallCard } from './components/InstallCard';
 import { Menu } from './components/Menu';
 import { Popups } from './components/Popups';
+import { Scene } from './components/Scene';
 import { Signature } from './components/Signature';
 import { TabBar } from './components/TabBar';
 import { TableBanner } from './components/TableBanner';
@@ -18,7 +18,7 @@ function Page() {
   return (
     <div className={table ? 'at-table' : undefined}>
       <Header />
-      {table ? <TableBanner table={table} /> : <Hero />}
+      {table ? <TableBanner table={table} /> : <Scene />}
       {!table && <InstallCard />}
       <main>
         <Deals />

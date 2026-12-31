@@ -1,6 +1,6 @@
-/* Pehli screen: aik hi tasveer, menu aur lafz seedha us par.
-   --u = asli photo ka aik pixel screen par kitna bara hai. Cup+saucer 825 x 615 photo pixel hain. */
+/* Pehli screen: asli camera jaisa scene. Naap photo ke pixel mein, --u = aik photo pixel screen par. */
 .nav {
+  background: var(--page);
   border-bottom-color: var(--line);
   transition:
     background 0.2s,
@@ -10,121 +10,127 @@
   background: transparent;
   border-bottom-color: transparent;
 }
-.hero {
-  --nav: calc(77px + env(safe-area-inset-top, 0px));
-  --h: 100svh;
-  --words: 338px;
-  --x: 50%;
-  --cx: 800;
-  --below: 100;
-  --w: 1600;
-  --u: min(100vw / 925, (max(var(--h), 560px) - var(--words)) / 715);
-  position: relative;
-  height: max(var(--h), 560px);
-  margin-top: calc(-1 * var(--nav));
-  overflow: hidden;
-  background: var(--page);
-}
-.hero img {
-  position: absolute;
-  left: calc(var(--x) - var(--cx) * var(--u));
-  bottom: calc((var(--below) - 216) * var(--u));
-  width: calc(var(--w) * var(--u));
-  height: auto;
-  max-width: none;
-}
-.hero > div {
-  position: relative;
-  height: calc(100% - 725 * var(--u));
-  padding: calc(var(--nav) + 6px) max(5vw, 16px) 14px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-}
-.hero .live {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin: 0;
-  font-weight: 600;
-}
-.hero h1 {
-  font-size: clamp(46px, 13.5vw, 104px);
-  margin-top: 10px;
-}
-.hero p {
-  font-size: clamp(17px, 2.4vw, 21px);
-  line-height: 1.42;
-  max-width: 34ch;
-  margin: 12px 0 18px;
-}
-.hero .b {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-@media (max-width: 760px) {
-  .hero {
-    --h: calc(100svh - 62px - env(safe-area-inset-bottom, 0px));
-  }
-  .hero .btn {
-    padding-inline: 20px;
-  }
-}
-@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
-  .hero {
-    --words: 430px;
-  }
-}
-@media (min-aspect-ratio: 1/1) {
-  .hero {
-    --x: 70vw;
-    --cx: 2000;
-    --w: 2900;
-    --u: min(max(var(--h), 560px) / 950, 46vw / 825);
-  }
-  /* Lafz deewar par: mez shuru hone se pehle khatam. 462 = saucer ke neeche se mez ke kinare tak. */
-  .hero > div {
-    height: calc(100% - 462 * var(--u));
-    width: calc(70vw - 440 * var(--u));
-    padding-left: max(5vw, 16px, (100vw - 1240px) / 2 + 5vw);
-    padding-right: 0;
-    align-items: flex-start;
-    text-align: left;
-  }
-  .hero h1 {
-    font-size: clamp(44px, min(6.2vw, 13svh), 98px);
-    white-space: nowrap;
-  }
-  .hero .b {
-    justify-content: flex-start;
-  }
-}
-
-/* Roshni: aik lamp, upar left se. Kinare gehre, neeche page ke rang mein ghul jata hai. */
 body {
   color-scheme: dark;
   background: var(--page);
 }
-.hero::before,
+.track {
+  --nav: calc(77px + env(safe-area-inset-top, 0px));
+  --pin: 0;
+  --h: 100svh;
+  height: calc(var(--hero) * (1 + var(--pin)));
+  --hero: max(var(--h), 560px);
+  margin-top: calc(-1 * var(--nav));
+}
+.hero {
+  /* lamba phone: naam do lines mein */
+  --row: 206px;
+  --half: 900;
+  --wtop: 700;
+  --nw: min(92vw, 46svh);
+  --nh: calc(var(--nw) * 0.5008);
+  --cover: calc(var(--nw) * 0.2608 * 0.16);
+  --fit: 0.092vw;
+  --base: calc(var(--nav) + 8px + var(--nh) - var(--cover));
+  --u: min(var(--fit), (var(--hero) - var(--row) - var(--base)) / 636);
+  /* lambi screen par bachi hui jagah upar neeche baant do */
+  --spare: max(0px, (var(--hero) - var(--row) - var(--base) - 636 * var(--fit)) * 0.45);
+  --nt: calc(var(--nav) + 8px + var(--spare));
+  --ct: calc(var(--base) + var(--spare));
+  --pad: 0px;
+  position: sticky;
+  top: 0;
+  height: var(--hero);
+  overflow: hidden;
+  background: var(--page);
+}
+.hero img,
+.hero svg {
+  max-width: none;
+  user-select: none;
+}
+.hero > *,
+.rig > *,
+.parts,
+.parts img,
+.near img,
+.tags span {
+  position: absolute;
+}
+.wall,
+.table {
+  left: calc(50% - var(--half) * var(--u));
+  width: calc(2 * var(--half) * var(--u));
+}
+.wall {
+  top: calc(var(--ct) - (698 + var(--wtop)) * var(--u));
+  transform-origin: 50% 60%;
+}
+.wall img,
+.table img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.table {
+  top: calc(var(--ct) + 232 * var(--u));
+}
+.rig {
+  inset: 0;
+  transform-origin: 50% var(--ct);
+}
+.whole,
+.parts img {
+  left: calc(50% - 498 * var(--u));
+  top: calc(var(--ct) - 8 * var(--u));
+  width: calc(1024 * var(--u));
+  height: auto;
+}
+.parts {
+  inset: 0;
+  visibility: hidden;
+}
+.rig,
+.wall,
+.name,
+.parts img,
+.near img {
+  will-change: transform;
+}
+
+/* Naam deewar par, cup ke peeche */
+.name {
+  left: calc(50% - var(--nw) / 2);
+  top: var(--nt);
+  width: var(--nw);
+  height: var(--nh);
+  fill: #e3a467;
+  overflow: visible;
+}
+.name.one {
+  display: none;
+}
+
+/* Kinare gehre, neeche page ke rang mein ghul jata hai */
+.dusk {
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130% 120% at 50% 60%, #10070200 50%, #100702c4 100%);
+}
+.dusk.low {
+  background: linear-gradient(
+    to top,
+    var(--page) calc(var(--row) * 0.8),
+    #10070200 calc(var(--row) * 1.02)
+  );
+}
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-.hero::after {
-  background:
-    linear-gradient(to top, var(--page), #10070200 calc(96 * var(--u))),
-    radial-gradient(130% 120% at var(--x) 66%, #10070200 46%, #100702cc 100%);
-}
-/* Page khulte hi roshni aik dafa aati hai. Reduced motion par animation band, yani shuru se roshan. */
-.hero::before {
   background: var(--page);
   opacity: 0;
+  pointer-events: none;
   animation: lamp 1.1s ease-out;
 }
 @keyframes lamp {
@@ -132,16 +138,332 @@ body {
     opacity: 0.94;
   }
 }
-.hero > div {
-  z-index: 1;
+
+/* Camera ke bilkul qareeb ki dhundli cheezein */
+.near {
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to top, #0000 6%, #000 26%);
+  mask-image: linear-gradient(to top, #0000 6%, #000 26%);
 }
-/* Sirf lafzon ke peeche roshni madham */
-.hero > div::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0 -12% -6%;
-  background: radial-gradient(closest-side, #100702b8 35%, #10070200);
+.near img {
+  height: auto;
+}
+.near .n1,
+.near .n3 {
+  display: none;
+}
+.near .n4 {
+  width: 27vw;
+  left: -12vw;
+  top: calc(var(--ct) + 40 * var(--u));
+}
+.near .n2 {
+  width: 34vw;
+  right: -19vw;
+  top: calc(var(--ct) + 128 * var(--u));
+}
+
+/* Qareeb wali line aur hisson ke naam */
+.hero .closeline {
+  left: 0;
+  width: 100%;
+  padding: 0 16px;
+  text-align: center;
+  max-width: none;
+  color: var(--ink);
+  font-family: 'Anek Latin Variable', 'Arial Narrow', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  font-stretch: 75%;
+  line-height: 1.05;
+  visibility: hidden;
+  text-wrap: balance;
+}
+.tags {
+  inset: 0;
+  pointer-events: none;
+}
+.tags span,
+.still span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.tags span {
+  left: 0;
+  top: 0;
+  visibility: hidden;
+}
+.tags i,
+.still i {
+  width: 14px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.tags b,
+.still b {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Pursukoon row, cup ke neeche */
+.row {
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.say {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero h1 {
+  font-size: 32px;
+}
+.hero .live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.about {
+  text-wrap: balance;
+  font-size: 15px;
+  line-height: 1.35;
+  max-width: 44ch;
+  margin: 4px 0 10px;
+}
+.buy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.cost {
+  font-size: 27px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.hero .btn {
+  min-height: 46px;
+  padding: 6px 16px;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .track {
+    --h: calc(100svh - 62px - env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 380px) {
+  .hero .btn {
+    padding-inline: 12px;
+    font-size: 15px;
+  }
+  .buy {
+    gap: 8px;
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    --row: 212px;
+    --nw: min(88vw, 62svh);
+  }
+  .hero h1 {
+    font-size: 42px;
+  }
+  .about {
+    font-size: 17px;
+    max-width: 60ch;
+  }
+  .tags b,
+  .still b {
+    font-size: 18px;
+  }
+  .hero .closeline {
+    font-size: 52px;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .hero {
+    --row: 148px;
+    --half: 1700;
+    --wtop: 60;
+    --nw: min(93vw, 212svh);
+    --nh: calc(var(--nw) * 0.1463);
+    --cover: calc(var(--nh) * 0.16);
+    --fit: 0.075vw;
+    --pad: max(5vw, 16px, (100vw - 1240px) / 2 + 5vw);
+  }
+  .name.one {
+    display: block;
+  }
+  .name.two {
+    display: none;
+  }
+  .near .n1,
+  .near .n3 {
+    display: block;
+  }
+  .near .n1 {
+    width: 27vw;
+    left: -8vw;
+    top: calc(var(--ct) + 210 * var(--u));
+  }
+  .near .n2 {
+    width: 25vw;
+    right: -9vw;
+    top: calc(var(--ct) + 250 * var(--u));
+  }
+  .near .n3 {
+    width: 8.5vw;
+    left: 14vw;
+    top: calc(var(--ct) + 70 * var(--u));
+  }
+  .near .n4 {
+    width: 9vw;
+    left: auto;
+    right: 9vw;
+    top: calc(var(--ct) + 62 * var(--u));
+  }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) auto;
+    gap: 14px clamp(20px, 3.5vw, 56px);
+    align-items: center;
+    text-align: left;
+    padding: 0 var(--pad);
+    bottom: 26px;
+  }
+  .say {
+    align-items: flex-start;
+  }
+  .hero h1 {
+    font-size: clamp(34px, 3.6vw, 52px);
+  }
+  .about {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.42;
+  }
+  .cost {
+    font-size: 36px;
+    margin-right: 8px;
+  }
+  .hero .closeline {
+    padding: 0;
+    text-align: left;
+    font-size: clamp(34px, 4.6vw, 76px);
+    line-height: 1;
+  }
+  .tags i,
+  .still i {
+    width: clamp(24px, 4vw, 70px);
+  }
+  .tags b,
+  .still b {
+    font-size: clamp(17px, 1.6vw, 24px);
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 1100px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .about {
+    display: block;
+  }
+  .buy {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .hero {
+    --row: 172px;
+  }
+}
+
+/* Camera sirf tab jab screen kaafi unchi ho aur harkat mana na ho */
+.still {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
+  .track {
+    --pin: 3.5;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 559px) {
+  .still {
+    --s: min(0.62px, (100vw - 130px) / 850);
+    display: block;
+    overflow: hidden;
+    padding-top: 40px;
+  }
+  .still p {
+    padding: 0 16px 28px;
+    text-align: center;
+    font-family: 'Anek Latin Variable', 'Arial Narrow', sans-serif;
+    font-size: clamp(34px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.05;
+    font-stretch: 75%;
+    max-width: none;
+  }
+  .still figure {
+    position: relative;
+    margin: 0 auto;
+    width: calc(100vw - 20px);
+    height: calc(1190 * var(--s));
+    --x: min(50%, 10px + 412 * var(--s) + (100vw - 860 * var(--s) - 130px) / 2);
+  }
+  .still img {
+    position: absolute;
+    max-width: none;
+    height: auto;
+    left: calc(var(--x) - 498 * var(--s));
+    width: calc(1024 * var(--s));
+  }
+  .still .table {
+    left: calc(var(--x) - 1700 * var(--s));
+    width: calc(3400 * var(--s));
+    top: calc(780 * var(--s));
+  }
+  .still .chai {
+    top: 0;
+  }
+  .still .cup {
+    top: calc(220 * var(--s));
+  }
+  .still .saucer {
+    top: calc(540 * var(--s));
+  }
+  .still span {
+    position: absolute;
+    transform: translateY(-50%);
+  }
+  .still [data-part='chai'] {
+    left: calc(var(--x) + 243 * var(--s));
+    top: calc(116 * var(--s));
+  }
+  .still [data-part='cup'] {
+    left: calc(var(--x) + 412 * var(--s));
+    top: calc(402 * var(--s));
+  }
+  .still [data-part='saucer'] {
+    left: calc(var(--x) + 419 * var(--s));
+    top: calc(944 * var(--s));
+  }
 }
 /* Din ki tasveeren isi lamp ki roshni mein */
 .d img,

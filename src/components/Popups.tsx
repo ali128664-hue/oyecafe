@@ -224,13 +224,22 @@ function usePromo() {
   const busy = Boolean(table) || countOf(basket) > 0 || sheet !== null;
   useEffect(() => {
     if (busy) return;
-    const id = setTimeout(() => {
+    let id: ReturnType<typeof setTimeout>;
+    const offer = () => {
       const hour = lahoreHour();
       const promo = PROMOS.findLast((p) => hour >= p.from);
       const combo = promo && dealOf(promo.deal);
       const today = new Date().toDateString();
       if (!promo || !combo || comboSoldOut(combo) || !isOpenAt(hour)) return;
       if (document.activeElement?.matches('input, select')) return;
+      // Scene ke beech mein nahi: banda us se aage nikal aaye tab.
+      if (
+        (document.querySelector('.track')?.getBoundingClientRect().bottom ?? 0) >
+        innerHeight * 0.6
+      ) {
+        id = setTimeout(offer, 3000);
+        return;
+      }
       try {
         if (localStorage.getItem('oye-promo') === today) return;
         localStorage.setItem('oye-promo', today);
@@ -238,7 +247,8 @@ function usePromo() {
         return;
       }
       setSheet({ kind: 'promo', deal: promo.deal, title: promo.title });
-    }, 8000);
+    };
+    id = setTimeout(offer, 8000);
     return () => clearTimeout(id);
   }, [busy, setSheet]);
 }

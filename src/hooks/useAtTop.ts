@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 
-/** Page bilkul upar ho to menu tasveer par baithta hai, scroll hote hi safaid patti ban jata hai. */
+/** Jab tak scene screen par ruka hua hai menu usi par baithta hai, chalne lage to patti ban jata hai. */
 export function useAtTop() {
   const [atTop, setAtTop] = useState(true);
   useEffect(() => {
-    const read = () => setAtTop(scrollY < 12);
+    const read = () => {
+      const top = document.querySelector('.hero')?.getBoundingClientRect().top;
+      setAtTop(top !== undefined && top > -2);
+    };
     read();
     addEventListener('scroll', read, { passive: true });
     return () => removeEventListener('scroll', read);

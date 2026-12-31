@@ -5,6 +5,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App';
 import './styles/site.css';
 import './styles/app.css';
+import './styles/hero.css';
 
 const root = document.getElementById('root')!;
 const app = (

@@ -189,38 +189,8 @@ select {
   min-height: 44px;
   padding: 4px 20px;
 }
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  background: var(--stone);
-  color: var(--dark);
-}
-.hero img {
-  width: 100%;
-  height: min(78vh, 720px);
-  min-height: 520px;
-  object-fit: cover;
-  object-position: 50% 78%;
-}
-.hero > div {
-  padding: 40px clamp(20px, 4vw, 56px) 40px calc(max(0px, (100vw - 1240px)/2) + max(5vw, 16px));
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-}
 h1 {
   font-size: clamp(50px, 6.6vw, 96px);
-}
-.hero p {
-  font-size: 20px;
-  max-width: 32ch;
-  margin: 20px 0 28px;
-}
-.hero .b {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
 }
 .live {
   display: inline-flex;
@@ -256,20 +226,6 @@ h1 {
 @media (max-width: 760px) {
   .nav a.l {
     display: none;
-  }
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero img {
-    order: -1;
-    height: 88vw;
-    min-height: 0;
-  }
-  .hero > div {
-    padding-block: 26px 34px;
-  }
-  .hero p {
-    margin: 12px 0 20px;
   }
   .facts span {
     flex: 0 0 100%;

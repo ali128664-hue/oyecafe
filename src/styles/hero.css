@@ -1,0 +1,105 @@
+/* Pehli screen: aik hi tasveer, menu aur lafz seedha us par.
+   --u = asli photo ka aik pixel screen par kitna bara hai. Cup+saucer 825 x 615 photo pixel hain. */
+.nav {
+  border-bottom-color: var(--line);
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.nav.over {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+.hero {
+  --nav: calc(77px + env(safe-area-inset-top, 0px));
+  --h: 100svh;
+  --words: 338px;
+  --x: 50%;
+  --cx: 800;
+  --below: 100;
+  --w: 1600;
+  --u: min(100vw / 925, (max(var(--h), 560px) - var(--words)) / 715);
+  position: relative;
+  height: max(var(--h), 560px);
+  margin-top: calc(-1 * var(--nav));
+  overflow: hidden;
+  background: #d5d1cd;
+}
+.hero img {
+  position: absolute;
+  left: calc(var(--x) - var(--cx) * var(--u));
+  bottom: calc((var(--below) - 216) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  max-width: none;
+}
+.hero > div {
+  position: relative;
+  height: calc(100% - 725 * var(--u));
+  padding: calc(var(--nav) + 6px) max(5vw, 16px) 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.hero .live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-weight: 600;
+}
+.hero h1 {
+  font-size: clamp(46px, 13.5vw, 104px);
+  margin-top: 10px;
+}
+.hero p {
+  font-size: clamp(17px, 2.4vw, 21px);
+  line-height: 1.42;
+  max-width: 34ch;
+  margin: 12px 0 18px;
+}
+.hero .b {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+@media (max-width: 760px) {
+  .hero {
+    --h: calc(100svh - 62px - env(safe-area-inset-bottom, 0px));
+  }
+  .hero .btn {
+    padding-inline: 20px;
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) {
+  .hero {
+    --words: 430px;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .hero {
+    --x: 70vw;
+    --cx: 2000;
+    --w: 2900;
+    --u: min(max(var(--h), 560px) / 950, 46vw / 825);
+  }
+  /* Lafz deewar par: mez shuru hone se pehle khatam. 462 = saucer ke neeche se mez ke kinare tak. */
+  .hero > div {
+    height: calc(100% - 462 * var(--u));
+    width: calc(70vw - 440 * var(--u));
+    padding-left: max(5vw, 16px, (100vw - 1240px) / 2 + 5vw);
+    padding-right: 0;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .hero h1 {
+    font-size: clamp(44px, min(6.2vw, 13svh), 98px);
+    white-space: nowrap;
+  }
+  .hero .b {
+    justify-content: flex-start;
+  }
+}

@@ -1,12 +1,14 @@
+import { useAtTop } from '../hooks/useAtTop';
 import { useOrder } from '../hooks/useOrder';
 import { countOf } from '../lib/order';
 import { Photo } from './Photo';
 
 export function Header() {
   const { basket, table } = useOrder();
+  const atTop = useAtTop();
   const count = countOf(basket);
   return (
-    <nav className="nav" aria-label="Main">
+    <nav className={!table && atTop ? 'nav over' : 'nav'} aria-label="Main">
       <div>
         <a className="logo" href="#top">
           <Photo name="logo" alt="Oye! Cafe" width={652} height={269} eager />

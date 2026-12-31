@@ -2,7 +2,6 @@ import { CAFE } from '../config';
 import { useOpenNow } from '../hooks/useOpenNow';
 import { hourLabel, hoursText } from '../lib/hours';
 import { rupees } from '../lib/order';
-import { Photo } from './Photo';
 
 export function Hero() {
   const open = useOpenNow();
@@ -15,6 +14,21 @@ export function Hero() {
   return (
     <>
       <header className="hero" id="top">
+        <picture>
+          <source
+            media="(min-aspect-ratio: 1/1)"
+            srcSet="./images/hero-wide.webp"
+            width={2900}
+            height={1950}
+          />
+          <img
+            src="./images/hero-tall.webp"
+            alt="Lakri ki mez par doodh patti ka cup"
+            width={1600}
+            height={2400}
+            fetchPriority="high"
+          />
+        </picture>
         <div>
           <span className={open ? 'live on' : 'live'}>{status}</span>
           <h1>Oye! Chai pi li?</h1>
@@ -31,13 +45,6 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <Photo
-          name="hero"
-          alt="Doodh patti ka cup, garam lachha parathay aur kettle"
-          width={1254}
-          height={1254}
-          eager
-        />
       </header>
       <div className="facts">
         <div>

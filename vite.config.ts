@@ -23,8 +23,8 @@ export default defineConfig(({ isSsrBuild }) => ({
           start_url: './',
           scope: './',
           display: 'standalone',
-          background_color: '#ffffff',
-          theme_color: '#ffffff',
+          background_color: '#100702',
+          theme_color: '#100702',
           categories: ['food'],
           icons: [
             { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },

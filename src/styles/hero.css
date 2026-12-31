@@ -23,7 +23,7 @@
   height: max(var(--h), 560px);
   margin-top: calc(-1 * var(--nav));
   overflow: hidden;
-  background: #d5d1cd;
+  background: var(--page);
 }
 .hero img {
   position: absolute;
@@ -102,4 +102,97 @@
   .hero .b {
     justify-content: flex-start;
   }
+}
+
+/* Roshni: aik lamp, upar left se. Kinare gehre, neeche page ke rang mein ghul jata hai. */
+body {
+  color-scheme: dark;
+  background: var(--page);
+}
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero::after {
+  background:
+    linear-gradient(to top, var(--page), #10070200 calc(96 * var(--u))),
+    radial-gradient(130% 120% at var(--x) 66%, #10070200 46%, #100702cc 100%);
+}
+/* Page khulte hi roshni aik dafa aati hai. Reduced motion par animation band, yani shuru se roshan. */
+.hero::before {
+  background: var(--page);
+  opacity: 0;
+  animation: lamp 1.1s ease-out;
+}
+@keyframes lamp {
+  from {
+    opacity: 0.94;
+  }
+}
+.hero > div {
+  z-index: 1;
+}
+/* Sirf lafzon ke peeche roshni madham */
+.hero > div::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -12% -6%;
+  background: radial-gradient(closest-side, #100702b8 35%, #10070200);
+}
+/* Din ki tasveeren isi lamp ki roshni mein */
+.d img,
+.ph img,
+.star img,
+.mix,
+.shots img,
+.sheet .top {
+  filter: brightness(0.78) sepia(0.28) saturate(1.15);
+}
+.d.off img {
+  filter: grayscale(1) brightness(0.6);
+}
+/* Sections ke beech koi lakeer nahi */
+.facts,
+.star,
+.deals,
+.faq,
+.menu,
+.tbl {
+  background: var(--page);
+  color: var(--ink);
+}
+.star > .t {
+  background: var(--card);
+}
+.star {
+  align-items: stretch;
+}
+.star > .t {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.nav {
+  background: var(--page);
+}
+.nav.over {
+  background: transparent;
+}
+.ln input {
+  background: transparent;
+}
+::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.star .btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--page);
 }
